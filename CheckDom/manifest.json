@@ -1,0 +1,101 @@
+{
+  "manifest_version": 3,
+  "name": "Wer 3-Tab Scanner",
+  "version": "2.6",
+  "permissions": [
+    "sidePanel",
+    "tabs",
+    "scripting",
+    "storage",
+    "webNavigation",
+    "debugger",
+    "alarms",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://*.messenger.com/*",
+    "*://graph.facebook.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidebar.html"
+  },
+  "action": {
+    "default_title": "Mở Dashboard",
+    "default_icon": {
+      "16": "icon/16.png",
+      "48": "icon/48.png",
+      "128": "icon/128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.facebook.com/notifications*"
+      ],
+      "js": [
+        "content-notif.js"
+      ]
+    },
+    {
+      "matches": [
+        "*://*.messenger.com/requests*",
+        "*://*.messenger.com/message_requests*"
+      ],
+      "js": [
+        "content-spam.js"
+      ]
+    },
+    {
+      "matches": [
+        "*://*.messenger.com/*"
+      ],
+      "exclude_matches": [
+        "*://*.messenger.com/requests*",
+        "*://*.messenger.com/message_requests*"
+      ],
+      "js": [
+        "content-messenger.js"
+      ],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "*://*.facebook.com/*",
+        "*://*.messenger.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "*://*.facebook.com/*"
+      ],
+      "js": [
+        "injected.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.facebook.com/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icon/16.png",
+    "48": "icon/48.png",
+    "128": "icon/128.png"
+  }
+}
